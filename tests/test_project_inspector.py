@@ -51,6 +51,22 @@ class ProjectInspectorTests(unittest.TestCase):
                 report["empty_folders"]
             )
 
+    def test_detects_large_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
 
+            large_file = root / "large_asset.blend"
+            large_file.write_bytes(b"x" * (2 * 1024 * 1024))
+
+            report = inspect_project(
+                root,
+                large_file_threshold_mb=1
+            )
+
+            self.assertEqual(len(report["large_files"]), 1)
+            self.assertEqual(
+                report["large_files"][0]["path"],
+                "large_asset.blend"
+            )
 if __name__ == "__main__":
     unittest.main()
