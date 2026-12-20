@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openforge-dev"
+version = "0.1.0"
+description = "Open-source development tools for independent game developers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "OpenForge Contributors" }
+]
+keywords = [
+    "game-development",
+    "indie-games",
+    "developer-tools",
+    "project-inspector"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development"
+]
+
+[project.urls]
+Homepage = "https://github.com/castd4378-byte/openforge-project-2026"
+Repository = "https://github.com/castd4378-byte/openforge-project-2026"
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
