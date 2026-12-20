@@ -1,4 +1,4 @@
-tools/project_inspector.py
+
 from pathlib import Path
 from collections import Counter
 import argparse
