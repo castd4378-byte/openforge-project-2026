@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from collections import Counter
 import argparse
@@ -20,12 +19,17 @@ ASSET_TYPES = {
     "Documents": {".md", ".txt", ".pdf"},
 }
 
+DEFAULT_LARGE_FILE_SIZE_MB = 100
 
-def inspect_project(root: Path) -> dict:
+
+def inspect_project(root: Path, large_file_threshold_mb=DEFAULT_LARGE_FILE_SIZE_MB) -> dict:
     files = []
     directories = []
     extensions = Counter()
     categories = Counter()
+    large_files = []
+
+    threshold_bytes = large_file_threshold_mb * 1024 * 1024
 
     for path in root.rglob("*"):
         if any(part in IGNORED_DIRS for part in path.relative_to(root).parts):
@@ -40,6 +44,15 @@ def inspect_project(root: Path) -> dict:
             extension = path.suffix.lower() or "[no extension]"
             extensions[extension] += 1
 
+            file_size = path.stat().st_size
+
+            if file_size >= threshold_bytes:
+                large_files.append({
+                    "path": str(path.relative_to(root)),
+                    "size_bytes": file_size,
+                    "size_mb": round(file_size / (1024 * 1024), 2),
+                })
+
             for category, types in ASSET_TYPES.items():
                 if extension in types:
                     categories[category] += 1
@@ -50,6 +63,8 @@ def inspect_project(root: Path) -> dict:
         if not any(directory.iterdir())
     ]
 
+    large_files.sort(key=lambda item: item["size_bytes"], reverse=True)
+
     return {
         "project": root.name,
         "total_files": len(files),
@@ -57,6 +72,7 @@ def inspect_project(root: Path) -> dict:
         "categories": dict(categories),
         "file_types": dict(extensions.most_common()),
         "empty_folders": empty_dirs,
+        "large_files": large_files,
     }
 
 
@@ -91,6 +107,13 @@ def main():
     print("\n--- File Types ---")
     for extension, count in report["file_types"].items():
         print(f"{extension}: {count}")
+
+    print("\n--- Large Files (100 MB or larger) ---")
+    if report["large_files"]:
+        for file in report["large_files"]:
+            print(f"{file['path']} - {file['size_mb']} MB")
+    else:
+        print("No large files found.")
 
     print("\n--- Empty Folders ---")
     if report["empty_folders"]:
