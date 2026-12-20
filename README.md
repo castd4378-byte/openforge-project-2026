@@ -1,39 +1,35 @@
-# openforge-project-2026
-Open-source tools and AI-assisted workflows for independent game developers.
 # OpenForge
 
-**Making game development easier for independent creators.**
+OpenForge is an open-source toolkit designed to help independent game developers and small development teams organize, inspect, and improve their projects.
 
-OpenForge is an open-source project focused on building practical tools and AI-assisted workflows for independent game developers and small teams.
+Our goal is to make useful development tools accessible, practical, and easy to use.
 
-## Why OpenForge?
+## Features
 
-Creating a game involves much more than writing code. Developers have to deal with debugging, repetitive tasks, organizing projects, documenting systems, and solving problems along the way.
+### Project Inspector
 
-OpenForge aims to make that process easier by bringing useful development resources together in one place.
+OpenForge currently includes a Python-based project inspection tool.
 
-## What We're Building
+It can:
 
-- **Development Tools:** Practical tools to simplify common game development tasks.
-- **AI-Assisted Workflows:** Exploring ways to use AI for coding, debugging, and problem-solving.
-- **Reusable Systems:** Resources that developers can adapt for their own projects.
-- **Documentation:** Clear guides to help developers understand and use the tools.
+- Count project files and folders.
+- Identify file types and asset categories.
+- Detect empty directories.
+- Ignore unnecessary directories such as `.git` and `node_modules`.
+- Identify large files that may need attention.
+- Generate reports in JSON format.
 
-## Project Goals
+## Getting Started
 
-1. Make game development more accessible.
-2. Help independent developers save time.
-3. Build useful resources that the community can improve.
-4. Keep everything open source and accessible.
+### Requirements
 
-## Project Status
+- Python 3.10 or newer.
+- Git (optional, for cloning the repository).
 
-OpenForge is in its early development stage. Features and tools will be added as the project grows.
+### Installation
 
-## Contributing
+Clone the repository:
 
-Developers and creators will be welcome to contribute ideas, improvements, and feedback.
-
-## License
-
-This project is licensed under the MIT License.
+```bash
+git clone https://github.com/castd4378-byte/openforge-project-2026.git
+cd openforge-project-2026
